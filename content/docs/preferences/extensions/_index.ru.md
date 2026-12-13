@@ -64,6 +64,8 @@ You can hover over the squiggles to see the tooltips for the explanation of the 
 
 Выберите подсказку клавишами со стрелками. Нажмите <kbd>Enter</kbd> или <kbd>Tab</kbd>, чтобы вставить её, или <kbd>Esc</kbd>, чтобы закрыть список. Если выбрана функция или метод, клавиша `(` добавляет скобки или использует уже имеющиеся и помещает курсор внутрь.
 
+Если языковой сервер добавляет к подсказке импорт или другие правки, CP Editor применяет их вместе с ней. Все изменения автозавершения можно отменить одним действием.
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.

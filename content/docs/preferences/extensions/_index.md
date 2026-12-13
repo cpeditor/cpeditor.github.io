@@ -64,6 +64,8 @@ Enable this option in the C++, Java, or Python server preferences to show sugges
 
 Use the arrow keys to select a suggestion. Press <kbd>Enter</kbd> or <kbd>Tab</kbd> to insert it, or <kbd>Esc</kbd> to close the list. When a function or method is selected, typing `(` inserts or reuses the parentheses and places the cursor inside.
 
+If the language server includes an import or other edits in a suggestion, CP Editor applies them together. One undo reverts the whole completion.
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.
