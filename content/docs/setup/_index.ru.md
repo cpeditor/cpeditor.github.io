@@ -61,18 +61,22 @@ It should work after [installation](https://github.com/google/yapf#installation)
 
 ## Setup Language Server
 
-Установите [языковой сервер](https://microsoft.github.io/language-server-protocol/implementors/servers/) для нужного языка. Откройте [Preferences → Extensions → Language Server](../preferences/extensions/\_index.ru.md#language-server) и выберите **C++ Server**, **Java Server** или **Python Server**.
+You can use [Language Server](https://microsoft.github.io/language-server-protocol/) to lint your codes and get errors, warnings, etc.
 
-Чтобы получать подсказки при наборе кода, установите флажок **Используйте автозавершение с языковым сервером**. Проверку кода можно включить отдельно. Укажите имя или полный путь к исполняемому файлу сервера и его аргументы.
+You can install [any language server program](https://microsoft.github.io/language-server-protocol/implementors/servers/) and set suitable settings in [Preferences->Extensions->Language Server](../preferences/extensions/\_index.ru.md#language-server).
+
+Though you can use any language server program you like, here are some suggestions if you are not sure which to use.
 
 ### C++ Server
 
-Установите [clangd](https://clangd.llvm.org/installation) и укажите `clangd` в качестве исполняемого файла. Если дополнительные параметры запуска не нужны, оставьте поле аргументов пустым.
+If you have installed LLVM, you already have `clangd`, because it comes with the clang compiler. If you haven't, please install [LLVM](https://releases.llvm.org/download.html) prebuild binaries for Windows. On Linux and macOS you can install it from your package manager. You need to set the start command of `clangd` in Preferences -> Extensions -> Language Server -> C++ Server -> Path, where the command can be the path to the executable file or just `clangd` if it's in the PATH.
 
 ### Java Server
 
-Установите [Eclipse JDT LS](https://github.com/eclipse-jdtls/eclipse.jdt.ls#installation) и требуемую версию JDK. Если используете [скрипт запуска](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-command-line-with-wrapper-script), укажите `jdtls` и аргументы `-configuration "<каталог-конфигурации>" -data "<рабочий-каталог>"`. Задайте абсолютные пути к двум отдельным каталогам с правом записи. При запуске через `java` следуйте [инструкции по запуску из командной строки](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-the-command-line) и используйте абсолютные пути к JAR-файлу и каталогам.
+You need to have `java` installed and added to `PATH`. Download [Eclipse.JDT.ls](http://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz), extract it to any location (in a new directory), We call the path to that directory `<INSTALL_PATH>` (Something like `C://Users/Myname/Desktop/EclipseJDT.ls/`). In CP Editor, go to Preferences -> Extensions -> Language Server -> Java Server. Set "Path" to `java` and set "Arguments" to something like `-jar $INSTALL_PATH/plugins/org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar -configuration <INSTALL_PATH>/config_(linux|win|mac)`. For example, on Windows, the arguments should be something like `-configuration C://Users/Myname/Desktop/Eclipse.JDT.ls/config_win`.
+
+The full name of the jar file above, `org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar`, may change incrementally as the project version of JDT changes. If java complains about "jar not found", then look for the latest version of the `org.eclipse.equinox.launcher_*` jar in `<INSTALL_PATH>/plugins` and replace it in the command after `-jar`.
 
 ### Python Server
 
-Установите [Python LSP Server](https://github.com/python-lsp/python-lsp-server#installation) командой `python -m pip install python-lsp-server`. Укажите `pylsp` в качестве исполняемого файла и оставьте поле аргументов пустым. Для виртуального окружения укажите полный путь к исполняемому файлу в этом окружении.
+You need to have `python` and `pip` installed and added to `PATH`. Install `python-language-server` pip module by running `pip install 'python-language-server[all]'`. After the installation is done, open CP Editor settings, go to Preferences -> Extensions -> Language Server -> Python Server. Set "Path" to `python` and set "Arguments" to `-m pyls`. Save the changes and you will have linting for Python.

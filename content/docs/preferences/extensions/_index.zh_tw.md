@@ -60,7 +60,9 @@ You can hover over the squiggles to see the tooltips for the explanation of the 
 
 ### 使用 Language Server 提供的自動完成
 
-在 C++、Java 或 Python 的伺服器設定頁面啟用此選項後，編輯器會在輸入時顯示建議。使用的伺服器必須支援程式碼自動完成。診斷可單獨啟用。
+開啟 **偏好設定 → 擴充功能 → Language Server**，選擇 **C++ Server**、**Java Server** 或 **Python Server**，勾選此選項。各語言的自動完成預設關閉。所設定的伺服器支援自動完成時，編輯器會在輸入過程中顯示建議。
+
+自動完成和診斷可以分別啟用。開啟任一選項後，即可設定 **Path to LSP executable** 和 **Arguments for Language Server**。**Delay in Linting** 只控制診斷的更新。
 
 用方向鍵選擇建議，按 <kbd>Enter</kbd> 或 <kbd>Tab</kbd> 插入，按 <kbd>Esc</kbd> 關閉清單。選取函式或方法後，輸入 `(` 會插入或沿用括號，並將游標放在括號內。
 
@@ -77,6 +79,8 @@ The path to the language server program, or the name if it's in the `PATH` envir
 ### Arguments for Language Server
 
 Additional arguments for the language server program. See the documentation of the language server program you are using for more information.
+
+For example, if you are using `pyls` for Python, you probably want to use `python` as the language server program, and use `-m pyls` as the arguments.
 
 ## Competitive Companion
 

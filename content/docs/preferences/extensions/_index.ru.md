@@ -60,7 +60,9 @@ You can hover over the squiggles to see the tooltips for the explanation of the 
 
 ### Автозавершение с языковым сервером
 
-Включите этот параметр в настройках сервера C++, Java или Python. Если сервер поддерживает автозавершение, редактор будет показывать подсказки при наборе кода. Диагностику можно включить отдельно.
+Откройте **Preferences → Extensions → Language Server**, выберите **C++ Server**, **Java Server** или **Python Server** и включите этот параметр. По умолчанию автозавершение выключено для каждого языка. Если выбранный сервер поддерживает автозавершение, при наборе кода появятся подсказки.
+
+Автозавершение и диагностику можно включать независимо. При включении любой из этих функций становятся доступны поля **Path to LSP executable** и **Arguments for Language Server**. Параметр **Delay in Linting** влияет только на обновление диагностики.
 
 Выберите подсказку клавишами со стрелками. Нажмите <kbd>Enter</kbd> или <kbd>Tab</kbd>, чтобы вставить её, или <kbd>Esc</kbd>, чтобы закрыть список. Если выбрана функция или метод, клавиша `(` добавляет скобки или использует уже имеющиеся и помещает курсор внутрь.
 
@@ -77,6 +79,8 @@ The path to the language server program, or the name if it's in the `PATH` envir
 ### Arguments for Language Server
 
 Additional arguments for the language server program. See the documentation of the language server program you are using for more information.
+
+For example, if you are using `pyls` for Python, you probably want to use `python` as the language server program, and use `-m pyls` as the arguments.
 
 ## Competitive Companion
 

@@ -60,7 +60,9 @@ YAPF 格式化代码的风格，这里的内容和 `.style.yapf` 的内容一致
 
 ### 使用 Language Server 的自动补全
 
-在 C++、Java 或 Python 的服务器设置页启用此选项后，编辑器会在输入时显示候选。所用服务器需要支持代码补全。诊断开关可单独设置。
+打开 **设置 → 扩展 → Language Server**，选择 **C++ Server**、**Java Server** 或 **Python Server**，勾选此选项。各语言的自动补全默认关闭。所配置的服务器支持补全时，编辑器会在输入过程中显示候选。
+
+自动补全和诊断可以分别开启。任一项开启后，即可填写 **Language Server 可执行文件路径** 和 **Language Server 参数**。**提示延迟** 只控制诊断的更新。
 
 用方向键选择候选，按 <kbd>Enter</kbd> 或 <kbd>Tab</kbd> 插入，按 <kbd>Esc</kbd> 关闭列表。选中函数或方法后，输入 `(` 会插入或复用括号，并将光标放到括号内。
 
@@ -77,6 +79,8 @@ Language Server 可执行文件的路径。如果它已经在 `PATH` 环境变�
 ### Language Server 参数
 
 为 Language Server 程序传递的额外参数。你可以阅读相应的 Language Server 程序的文档以了解更多信息。
+
+例如，如果你使用 `pyls` 作为 Python 的 Language Server 程序，你可以填写 `python` 作为 Language Server 程序，`-m pyls` 作为参数。
 
 ## Competitive Companion
 

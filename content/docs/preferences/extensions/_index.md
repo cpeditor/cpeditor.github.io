@@ -60,7 +60,9 @@ You can hover over the squiggles to see the tooltips for the explanation of the 
 
 ### Use auto-complete with Language Server
 
-Enable this option in the C++, Java, or Python server preferences to show suggestions as you type. The language server must support code completion. Linting can be enabled separately.
+In **Preferences → Extensions → Language Server**, open **C++ Server**, **Java Server**, or **Python Server** and enable this option. It is off by default for each language. When the configured server supports completion, suggestions appear as you type.
+
+Autocomplete and linting can be enabled independently. Turning on either option makes **Path to LSP executable** and **Arguments for Language Server** available. **Delay in Linting** applies only to diagnostics.
 
 Use the arrow keys to select a suggestion. Press <kbd>Enter</kbd> or <kbd>Tab</kbd> to insert it, or <kbd>Esc</kbd> to close the list. When a function or method is selected, typing `(` inserts or reuses the parentheses and places the cursor inside.
 
@@ -77,6 +79,8 @@ The path to the language server program, or the name if it's in the `PATH` envir
 ### Arguments for Language Server
 
 Additional arguments for the language server program. See the documentation of the language server program you are using for more information.
+
+For example, if you are using `pyls` for Python, you probably want to use `python` as the language server program, and use `-m pyls` as the arguments.
 
 ## Competitive Companion
 
