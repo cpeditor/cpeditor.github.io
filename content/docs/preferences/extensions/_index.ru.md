@@ -58,7 +58,7 @@ Use language server to lint errors, warnings, hints, etc.
 
 You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.
 
-### Автозавершение с языковым сервером
+### Используйте автозавершение с языковым сервером
 
 Откройте **Preferences → Extensions → Language Server**, выберите **C++ Server**, **Java Server** или **Python Server** и включите этот параметр. По умолчанию автозавершение выключено для каждого языка. Если выбранный сервер поддерживает автозавершение, при наборе кода появятся подсказки.
 
