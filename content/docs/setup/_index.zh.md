@@ -61,22 +61,18 @@ CP Editor 使用 [YAPF](https://github.com/google/yapf) 来格式化 Python 代�
 
 ## 安装 Language Server
 
-你可以使用 [Language Server](https://microsoft.github.io/language-server-protocol/) 来获得你代码中的错误或警告信息。
+为所用语言安装 [Language Server 程序](https://microsoft.github.io/language-server-protocol/implementors/servers/)。打开 [设置 → 扩展 → Language Server](../preferences/extensions/\_index.zh.md#language-server)，选择 C++、Java 或 Python 对应的服务器设置页。
 
-要使用 Language Server，你需要安装 [Language Server 程序](https://microsoft.github.io/language-server-protocol/implementors/servers/) 并在 [设置->扩展->Language Server](../preferences/extensions/\_index.zh.md#language-server) 中完成相关设置。
-
-如果你不熟悉 Language Server 的话，下面是一些可能有用的建议。
+勾选 **使用 Language Server 的自动补全**，即可在输入时查看候选。需要显示诊断时，可同时勾选 **启用 Language Server**。可执行文件路径可填程序名或完整路径，参数按下文配置。
 
 ### C++ Server
 
-[LLVM](https://releases.llvm.org/download.html) 提供了 `clangd` 程序。在 Windows 下，你需要下载 LLVM 的二进制安装包；而在 Linux 和 macOS 下，你可以通过包管理器进行安装。你需要在 设置->扩展->Language Server->C++ Server 中设置 `clangd` 路径，该路径应被设置为可执行文件的路径。如果它已经在 `PATH` 中，直接设置为 `clangd` 即可。
+安装 [clangd](https://clangd.llvm.org/installation)，将可执行文件设为 `clangd`。没有额外启动选项时，参数留空。
 
 ### Java Server
 
-你需要安装 `java` 并将其加入 `PATH` 环境变量中。接下来下载 [Eclipse.JDT.ls](http://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz)，将其解压至你想要解压的位置（需要在一个新目录下），我们下面称该目录为 `<INSTALL_PATH>`。接下来在 设置->扩展->Language Server->Java Server 中，将路径设置为 `java`，将参数设置为 `-jar $INSTALL_PATH/plugins/org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar -configuration <INSTALL_PATH>/config_(linux|win|mac)`。例如，在 Windows 下，参数可以这样设置：`-configuration C://Users/Myname/Desktop/Eclipse.JDT.ls/config_win`。
-
-上述 jar 文件的完整文件名，`org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar`，可能会随 JDT 的版本改变而改变。如果 Java 提示 “jar 未找到”，请在 `<INSTALL_PATH>/plugins` 下找到 `org.eclipse.equinox.launcher_*` jar 文件的最新版本，并用相应的文件名替换 `-jar` 后面的命令参数。
+安装 [Eclipse JDT LS](https://github.com/eclipse-jdtls/eclipse.jdt.ls#installation) 及其所需的 JDK。如果使用 [启动脚本](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-command-line-with-wrapper-script)，将可执行文件设为 `jdtls`，参数填 `-configuration "<配置目录>" -data "<工作区目录>"`。两个目录应分别使用可写目录的绝对路径。直接用 `java` 启动时，请参照 [命令行说明](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-the-command-line)，并给 JAR 文件及目录填写绝对路径。
 
 ### Python Server
 
-你需要安装 `python` 和 `pip` 并将其加入 `PATH` 中。执行命令 `pip install 'python-language-server[all]` 安装 `python-language-server`。在安装完成后，打开 CP Editor，在 设置->扩展->Language Server->Python Server 中，将路径设置为 `python`，将参数设置为 `-m pyls`，即可完成 Python 下 Language Server 程序的配置。
+运行 `python -m pip install python-lsp-server` 安装 [Python LSP Server](https://github.com/python-lsp/python-lsp-server#installation)。将可执行文件设为 `pylsp`，参数留空。如果安装在虚拟环境中，请填写该环境中可执行文件的完整路径。

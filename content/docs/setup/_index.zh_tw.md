@@ -61,42 +61,18 @@ CP Editor 使用[YAPF](https://github.com/google/yapf)排版 Python 程式碼。
 
 ## 設定 Language Server
 
-[Language Server](https://microsoft.github.io/language-server-protocol/) 可以來梳理（Lint）程式碼，並顯示錯誤、警告訊息。
+為使用的語言安裝 [Language Server 程式](https://microsoft.github.io/language-server-protocol/implementors/servers/)。開啟 [偏好設定 → 擴充功能 → Language Server](../preferences/extensions/\_index.zh_tw.md#language-server)，選擇 C++、Java 或 Python 對應的伺服器設定頁面。
 
-您可以安裝[Language Server 程式](https://microsoft.github.io/language-server-protocol/implementors/servers/)並在[偏好設定->擴充功能->Language Server](../preferences/extensions/\_index.zh_tw.md#language-server)調整設定值。
-
-若您不知道該安裝哪個，以下是一些建議。
+勾選 **使用 Language Server 提供的自動完成**，即可在輸入時查看建議。若要顯示診斷，可同時勾選 **使用 Language Server 的 Linting**。可執行檔路徑可填寫程式名稱或完整路徑，引數依下文設定。
 
 ### C++ Server
 
-如果您已經安裝了 LLVM，那麼 `clangd` 就會與 `clang` 編譯器一同安裝。
-
-根據不同作業系統，安裝方法如下：
-
--   Windows：到[LLVM 的網站](https://releases.llvm.org/download.html) 下載並安裝編譯好的檔案
--   Linux/macOS：使用套件管理系統安裝
-
-接著必須讓 CP Editor 找到 Language Server 程式，在 **偏好設定->擴充功能->Language Server->C++ Server->路徑** 中設定 `clangd` 的命令，視情況為：
-
--   `clangd` 已在 PATH 環境變數中時，值為 `clangd`
--   `clangd` 的可執行檔路徑
+安裝 [clangd](https://clangd.llvm.org/installation)，將可執行檔設為 `clangd`。若無額外啟動選項，引數留空。
 
 ### Java Server
 
-首先，您的電腦需要安裝 `java` 並將其加入 `PATH` 環境變數。接著下載[Eclipse.JDT.ls](http://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz)並將其解壓縮到您喜歡的位置，此小節將以 `<INSTALL_PATH>` 來稱呼該位置。在 Windows 上 `<INSTALL_PATH>` 可能會長這樣：`C://Users/Myname/Desktop/EclipseJDT.ls/`）。
-
-接著進到 CP Editor，在 **偏好設定->擴充功能->Language Server->Java Server** 將「路徑」的值填入 `java` 並在「引數」填入像這樣的值：
-
-`-jar $INSTALL_PATH/plugins/org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar -configuration <INSTALL_PATH>/config_(linux|win|mac)`。
-
-以 Windows 而言，引數的值類似：
-
-`-configuration C://Users/Myname/Desktop/Eclipse.JDT.ls/config_win`。
-
-請注意，您的 `jar` 檔案名稱可能不會與此處的例子相同，會隨著 JDT 版本更迭而變。若 java 出現「jar not found」的錯誤，請在 `<INSTALL_PATH>/plugins` 中找到 `org.eclipse.equinox.launcher_*` jar 檔案的最新版本，並將該檔名替代引數中 `-jar` 後面的內容。
+安裝 [Eclipse JDT LS](https://github.com/eclipse-jdtls/eclipse.jdt.ls#installation) 及其所需的 JDK。若使用 [啟動指令碼](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-command-line-with-wrapper-script)，將可執行檔設為 `jdtls`，引數填入 `-configuration "<設定目錄>" -data "<工作區目錄>"`。請為兩個目錄分別填寫可寫入目錄的絕對路徑。若直接使用 `java` 啟動，請參照 [命令列說明](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-the-command-line)，並給 JAR 檔和目錄填寫絕對路徑。
 
 ### Python Server
 
-首先，您的系統需有 `python` 及 `pip`，且將其加入 `PATH` 環境變數。接著以 `pip install 'python-language-server[all]'` 命令安裝 `python-language-server` pip 模組，在安裝完成後開啟 CP Editor 進到 **偏好設定->擴充功能->Language Server->Python Server**。
-
-在「路徑」填入 `python`，並將「引數」設為`-m pyls`。儲存設定後，您就可以使用 Python 的 Linting 功能了。
+執行 `python -m pip install python-lsp-server` 安裝 [Python LSP Server](https://github.com/python-lsp/python-lsp-server#installation)。將可執行檔設為 `pylsp`，引數留空。若安裝在虛擬環境中，請填寫該環境中可執行檔的完整路徑。

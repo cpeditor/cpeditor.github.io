@@ -58,6 +58,12 @@ Use language server to lint errors, warnings, hints, etc.
 
 You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.
 
+### Use auto-complete with Language Server
+
+Enable this option in the C++, Java, or Python server preferences to show suggestions as you type. The language server must support code completion. Linting can be enabled separately.
+
+Use the arrow keys to select a suggestion. Press <kbd>Enter</kbd> or <kbd>Tab</kbd> to insert it, or <kbd>Esc</kbd> to close the list. When a function or method is selected, typing `(` inserts or reuses the parentheses and places the cursor inside.
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.
@@ -69,8 +75,6 @@ The path to the language server program, or the name if it's in the `PATH` envir
 ### Arguments for Language Server
 
 Additional arguments for the language server program. See the documentation of the language server program you are using for more information.
-
-For example, if you are using `pyls` for Python, you probably want to use `python` as the language server program, and use `-m pyls` as the arguments.
 
 ## Competitive Companion
 

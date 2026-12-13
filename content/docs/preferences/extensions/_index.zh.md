@@ -58,6 +58,12 @@ YAPF 格式化代码的风格，这里的内容和 `.style.yapf` 的内容一致
 
 你可以将鼠标移动到提示错误的下划线上以获取错误或警告的相关信息。
 
+### 使用 Language Server 的自动补全
+
+在 C++、Java 或 Python 的服务器设置页启用此选项后，编辑器会在输入时显示候选。所用服务器需要支持代码补全。诊断开关可单独设置。
+
+用方向键选择候选，按 <kbd>Enter</kbd> 或 <kbd>Tab</kbd> 插入，按 <kbd>Esc</kbd> 关闭列表。选中函数或方法后，输入 `(` 会插入或复用括号，并将光标放到括号内。
+
 ### 提示延迟
 
 若距离最近一次修改的时间达到了 *延迟* 毫秒，更新提示信息。
@@ -69,8 +75,6 @@ Language Server 可执行文件的路径。如果它已经在 `PATH` 环境变�
 ### Language Server 参数
 
 为 Language Server 程序传递的额外参数。你可以阅读相应的 Language Server 程序的文档以了解更多信息。
-
-例如，如果你使用 `pyls` 作为 Python 的 Language Server 程序，你可以填写 `python` 作为 Language Server 程序，`-m pyls` 作为参数。
 
 ## Competitive Companion
 

@@ -58,6 +58,12 @@ Use language server to lint errors, warnings, hints, etc.
 
 You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.
 
+### Автозавершение с языковым сервером
+
+Включите этот параметр в настройках сервера C++, Java или Python. Если сервер поддерживает автозавершение, редактор будет показывать подсказки при наборе кода. Диагностику можно включить отдельно.
+
+Выберите подсказку клавишами со стрелками. Нажмите <kbd>Enter</kbd> или <kbd>Tab</kbd>, чтобы вставить её, или <kbd>Esc</kbd>, чтобы закрыть список. Если выбрана функция или метод, клавиша `(` добавляет скобки или использует уже имеющиеся и помещает курсор внутрь.
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.
@@ -69,8 +75,6 @@ The path to the language server program, or the name if it's in the `PATH` envir
 ### Arguments for Language Server
 
 Additional arguments for the language server program. See the documentation of the language server program you are using for more information.
-
-For example, if you are using `pyls` for Python, you probably want to use `python` as the language server program, and use `-m pyls` as the arguments.
 
 ## Competitive Companion
 

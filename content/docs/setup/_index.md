@@ -61,22 +61,18 @@ It should work after [installation](https://github.com/google/yapf#installation)
 
 ## Setup Language Server
 
-You can use [Language Server](https://microsoft.github.io/language-server-protocol/) to lint your codes and get errors, warnings, etc.
+Install a [language server](https://microsoft.github.io/language-server-protocol/implementors/servers/) for the language you use. Open [Preferences → Extensions → Language Server](../preferences/extensions/\_index.md#language-server) and select **C++ Server**, **Java Server**, or **Python Server**.
 
-You can install [any language server program](https://microsoft.github.io/language-server-protocol/implementors/servers/) and set suitable settings in [Preferences->Extensions->Language Server](../preferences/extensions/\_index.md#language-server).
-
-Though you can use any language server program you like, here are some suggestions if you are not sure which to use.
+Enable **Use auto-complete with Language Server** to get suggestions while typing, or **Use Linting with Language Server** to see diagnostics. You can enable both. Set **Path to LSP executable** to the server command or its full path, and set **Arguments for Language Server** as needed.
 
 ### C++ Server
 
-If you have installed LLVM, you already have `clangd`, because it comes with the clang compiler. If you haven't, please install [LLVM](https://releases.llvm.org/download.html) prebuild binaries for Windows. On Linux and macOS you can install it from your package manager. You need to set the start command of `clangd` in Preferences -> Extensions -> Language Server -> C++ Server -> Path, where the command can be the path to the executable file or just `clangd` if it's in the PATH.
+Install [clangd](https://clangd.llvm.org/installation) and set the executable to `clangd`. Leave the arguments empty unless your installation needs additional options.
 
 ### Java Server
 
-You need to have `java` installed and added to `PATH`. Download [Eclipse.JDT.ls](http://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz), extract it to any location (in a new directory), We call the path to that directory `<INSTALL_PATH>` (Something like `C://Users/Myname/Desktop/EclipseJDT.ls/`). In CP Editor, go to Preferences -> Extensions -> Language Server -> Java Server. Set "Path" to `java` and set "Arguments" to something like `-jar $INSTALL_PATH/plugins/org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar -configuration <INSTALL_PATH>/config_(linux|win|mac)`. For example, on Windows, the arguments should be something like `-configuration C://Users/Myname/Desktop/Eclipse.JDT.ls/config_win`.
-
-The full name of the jar file above, `org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar`, may change incrementally as the project version of JDT changes. If java complains about "jar not found", then look for the latest version of the `org.eclipse.equinox.launcher_*` jar in `<INSTALL_PATH>/plugins` and replace it in the command after `-jar`.
+Install [Eclipse JDT LS](https://github.com/eclipse-jdtls/eclipse.jdt.ls#installation) and the JDK it requires. If using the [wrapper script](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-command-line-with-wrapper-script), set the executable to `jdtls` and pass `-configuration "<configuration-directory>" -data "<workspace-directory>"`. Use absolute paths to separate writable directories. To launch with `java` directly, follow the [command-line instructions](https://github.com/eclipse-jdtls/eclipse.jdt.ls#running-from-the-command-line) and use absolute paths for the JAR and directories.
 
 ### Python Server
 
-You need to have `python` and `pip` installed and added to `PATH`. Install `python-language-server` pip module by running `pip install 'python-language-server[all]'`. After the installation is done, open CP Editor settings, go to Preferences -> Extensions -> Language Server -> Python Server. Set "Path" to `python` and set "Arguments" to `-m pyls`. Save the changes and you will have linting for Python.
+Install [Python LSP Server](https://github.com/python-lsp/python-lsp-server#installation) with `python -m pip install python-lsp-server`. Set the executable to `pylsp` and leave the arguments empty. If you installed it in a virtual environment, use the full path to that environment's executable.
