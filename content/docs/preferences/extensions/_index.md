@@ -68,6 +68,10 @@ Use the arrow keys to select a suggestion. Press <kbd>Enter</kbd> or <kbd>Tab</k
 
 If the language server includes an import or other edits in a suggestion, CP Editor applies them together. One undo reverts the whole completion.
 
+### Delay in Autocomplete (ms)
+
+How long CP Editor waits after you stop typing before requesting suggestions. Each language has its own value, which defaults to 140 ms. Set it to 0 to request suggestions without a typing delay.
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.

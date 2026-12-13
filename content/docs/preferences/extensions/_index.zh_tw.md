@@ -68,6 +68,10 @@ You can hover over the squiggles to see the tooltips for the explanation of the 
 
 如果語言伺服器也提供匯入陳述式等額外修改，CP Editor 會連同自動完成的文字一起套用。只要復原一次，就能撤回整次自動完成。
 
+### 自動完成延遲（毫秒）
+
+停止輸入後，CP Editor 會等待指定的時間，再向語言伺服器請求自動完成。每種語言可以分開設定，預設為 140 毫秒。設為 0 時，輸入後會立即發出請求。
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.
