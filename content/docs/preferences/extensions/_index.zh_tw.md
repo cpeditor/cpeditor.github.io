@@ -66,6 +66,8 @@ You can hover over the squiggles to see the tooltips for the explanation of the 
 
 用方向鍵選擇建議，按 <kbd>Enter</kbd> 或 <kbd>Tab</kbd> 插入，按 <kbd>Esc</kbd> 關閉清單。選取函式或方法後，輸入 `(` 會插入或沿用括號，並將游標放在括號內。
 
+開啟 Vim 模式後，在插入模式（Insert）下輸入時會顯示建議。清單開啟時，按 <kbd>Ctrl+N</kbd> 選取下一項，按 <kbd>Ctrl+P</kbd> 選取上一項。按 <kbd>Esc</kbd> 會關閉清單並返回一般模式（Normal）。
+
 如果語言伺服器也提供匯入陳述式等額外修改，CP Editor 會連同自動完成的文字一起套用。只要復原一次，就能撤回整次自動完成。
 
 ### 自動完成延遲（毫秒）
