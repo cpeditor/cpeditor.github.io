@@ -66,7 +66,7 @@ Autocomplete and linting can be enabled independently. Turning on either option 
 
 Use the arrow keys to select a suggestion. Press <kbd>Enter</kbd> or <kbd>Tab</kbd> to insert it, or <kbd>Esc</kbd> to close the list. When a function or method is selected, typing `(` inserts or reuses the parentheses and places the cursor inside.
 
-In Vim mode, suggestions appear in Insert mode. While the list is open, <kbd>Ctrl+N</kbd> selects the next suggestion and <kbd>Ctrl+P</kbd> selects the previous one. <kbd>Esc</kbd> closes the list and returns to Normal mode.
+In Vim mode, suggestions appear in Insert mode. While the list is open, <kbd>Ctrl+N</kbd> selects the next suggestion and <kbd>Ctrl+P</kbd> selects the previous one. <kbd>Esc</kbd> closes the list and returns to Normal mode. Insert mode mappings in **Vim Configuration** take priority over the default completion keys.
 
 If the language server includes an import or other edits in a suggestion, CP Editor applies them together. One undo reverts the whole completion.
 
