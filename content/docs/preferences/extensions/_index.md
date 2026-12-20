@@ -58,6 +58,30 @@ Use language server to lint errors, warnings, hints, etc.
 
 You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.
 
+### Use auto-complete with Language Server
+
+In **Preferences → Extensions → Language Server**, open **C++ Server**, **Java Server**, or **Python Server** and enable this option. It is off by default for each language. When the configured server supports completion, suggestions appear as you type.
+
+Autocomplete and linting can be enabled independently. Turning on either option makes **Path to LSP executable** and **Arguments for Language Server** available. **Delay in Linting** applies only to diagnostics.
+
+Use the arrow keys to select a suggestion. Press <kbd>Enter</kbd> or <kbd>Tab</kbd> to insert it, or <kbd>Esc</kbd> to close the list. When a function or method is selected, typing `(` inserts or reuses the parentheses and places the cursor inside.
+
+In Vim mode, suggestions appear in Insert mode. While the list is open, <kbd>Ctrl+N</kbd> selects the next suggestion and <kbd>Ctrl+P</kbd> selects the previous one. The arrow keys work as well. <kbd>Esc</kbd> closes the list and returns to Normal mode. Insert mode mappings in **Vim Configuration** take priority over the default completion keys.
+
+If the language server includes an import or other edits in a suggestion, CP Editor applies them together. One undo reverts the whole completion.
+
+### Delay in Autocomplete (ms)
+
+How long CP Editor waits after you stop typing before requesting suggestions. Each language has its own value, which defaults to 140 ms. Set it to 0 to request suggestions without a typing delay.
+
+### Select next completion (Vim insert mode)
+
+The key that selects the next suggestion while the completion list is open in Vim insert mode. It defaults to <kbd>Ctrl+N</kbd>. The <kbd>Down</kbd> arrow always works too, regardless of this setting.
+
+### Select previous completion (Vim insert mode)
+
+The key that selects the previous suggestion while the completion list is open in Vim insert mode. It defaults to <kbd>Ctrl+P</kbd>. The <kbd>Up</kbd> arrow always works too, regardless of this setting.
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.

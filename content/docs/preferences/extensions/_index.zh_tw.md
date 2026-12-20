@@ -58,6 +58,30 @@ Use language server to lint errors, warnings, hints, etc.
 
 You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.
 
+### 使用 Language Server 提供的自動完成
+
+開啟 **偏好設定 → 擴充功能 → Language Server**，選擇 **C++ Server**、**Java Server** 或 **Python Server**，勾選此選項。各語言的自動完成預設關閉。所設定的伺服器支援自動完成時，編輯器會在輸入過程中顯示建議。
+
+自動完成和診斷可以分別啟用。開啟任一選項後，即可設定 **Path to LSP executable** 和 **Arguments for Language Server**。**Delay in Linting** 只控制診斷的更新。
+
+用方向鍵選擇建議，按 <kbd>Enter</kbd> 或 <kbd>Tab</kbd> 插入，按 <kbd>Esc</kbd> 關閉清單。選取函式或方法後，輸入 `(` 會插入或沿用括號，並將游標放在括號內。
+
+開啟 Vim 模式後，在插入模式（Insert）下輸入時會顯示建議。清單開啟時，按 <kbd>Ctrl+N</kbd> 選取下一項，按 <kbd>Ctrl+P</kbd> 選取上一項，方向鍵也可以使用。按 <kbd>Esc</kbd> 會關閉清單並返回一般模式（Normal）。在 **Vim 設定** 中自訂的插入模式按鍵對應優先於預設的自動完成快速鍵。
+
+如果語言伺服器也提供匯入陳述式等額外修改，CP Editor 會連同自動完成的文字一起套用。只要復原一次，就能撤回整次自動完成。
+
+### 自動完成延遲（毫秒）
+
+停止輸入後，CP Editor 會等待指定的時間，再向語言伺服器請求自動完成。每種語言可以分開設定，預設為 140 毫秒。設為 0 時，輸入後會立即發出請求。
+
+### 選擇下一個補全項（Vim 插入模式）
+
+在 Vim 插入模式下自動完成清單開啟時，用於選取下一項建議的按鍵，預設為 <kbd>Ctrl+N</kbd>。無論此設定為何，<kbd>向下</kbd>方向鍵始終可用。
+
+### 選擇上一個補全項（Vim 插入模式）
+
+在 Vim 插入模式下自動完成清單開啟時，用於選取上一項建議的按鍵，預設為 <kbd>Ctrl+P</kbd>。無論此設定為何，<kbd>向上</kbd>方向鍵始終可用。
+
 ### Delay in Linting
 
 Update linting if you haven't been typing for *delay* milliseconds.
