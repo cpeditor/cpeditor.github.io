@@ -31,8 +31,8 @@ Program The path to the clang-format executable, or simply clang-format if it’
   <meta itemprop="description" content="Code Formatting Clang Format Clang Format is used to format the C/C&#43;&#43; and Java codes. You can click Actions-&gt;Format Code or press the shortcut Ctrl&#43;Shift&#43;I to format the codes. If you have selected a part of the code, only the selection (and its necessary adjacent codes) will be formatted.
 See also Setup Clang Format .
 Program The path to the clang-format executable, or simply clang-format if it’s in the PATH environment variable.">
-  <meta itemprop="dateModified" content="2021-09-19T12:29:14+08:00">
-  <meta itemprop="wordCount" content="875">
+  <meta itemprop="dateModified" content="2026-12-20T21:46:28+08:00">
+  <meta itemprop="wordCount" content="1152">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Extensions">
   <meta name="twitter:description" content="Code Formatting Clang Format Clang Format is used to format the C/C&#43;&#43; and Java codes. You can click Actions-&gt;Format Code or press the shortcut Ctrl&#43;Shift&#43;I to format the codes. If you have selected a part of the code, only the selection (and its necessary adjacent codes) will be formatted.
@@ -170,7 +170,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
   aria-label="Поиск по сайту…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../../"
   data-offline-search-max-results="10"
 >
@@ -202,7 +202,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
   aria-label="Поиск по сайту…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../../"
   data-offline-search-max-results="10"
 >
@@ -751,6 +751,10 @@ Program The path to the clang-format executable, or simply clang-format if it’
     <li><a href="#language-server">Language Server</a>
       <ul>
         <li><a href="#use-linting-with-language-server">Use Linting with Language Server</a></li>
+        <li><a href="#используйте-автозавершение-с-языковым-сервером">Используйте автозавершение с языковым сервером</a></li>
+        <li><a href="#задержка-автозавершения-мс">Задержка автозавершения (мс)</a></li>
+        <li><a href="#выбрать-следующий-вариант-автозавершения-режим-вставки-vim">Выбрать следующий вариант автозавершения (режим вставки Vim)</a></li>
+        <li><a href="#выбрать-предыдущий-вариант-автозавершения-режим-вставки-vim">Выбрать предыдущий вариант автозавершения (режим вставки Vim)</a></li>
         <li><a href="#delay-in-linting">Delay in Linting</a></li>
         <li><a href="#path-to-lsp-executable">Path to LSP executable</a></li>
         <li><a href="#arguments-for-language-server">Arguments for Language Server</a></li>
@@ -967,6 +971,18 @@ Program The path to the clang-format executable, or simply clang-format if it’
 <h3 id="use-linting-with-language-server">Use Linting with Language Server</h3>
 <p>Use language server to lint errors, warnings, hints, etc.</p>
 <p>You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.</p>
+<h3 id="используйте-автозавершение-с-языковым-сервером">Используйте автозавершение с языковым сервером</h3>
+<p>Откройте <strong>Preferences → Extensions → Language Server</strong>, выберите <strong>C++ Server</strong>, <strong>Java Server</strong> или <strong>Python Server</strong> и включите этот параметр. По умолчанию автозавершение выключено для каждого языка. Если выбранный сервер поддерживает автозавершение, при наборе кода появятся подсказки.</p>
+<p>Автозавершение и диагностику можно включать независимо. При включении любой из этих функций становятся доступны поля <strong>Path to LSP executable</strong> и <strong>Arguments for Language Server</strong>. Параметр <strong>Delay in Linting</strong> влияет только на обновление диагностики.</p>
+<p>Выберите подсказку клавишами со стрелками. Нажмите <kbd>Enter</kbd> или <kbd>Tab</kbd>, чтобы вставить её, или <kbd>Esc</kbd>, чтобы закрыть список. Если выбрана функция или метод, клавиша <code>(</code> добавляет скобки или использует уже имеющиеся и помещает курсор внутрь.</p>
+<p>В режиме Vim подсказки появляются в режиме вставки (Insert). Пока список открыт, <kbd>Ctrl+N</kbd> выбирает следующую подсказку, а <kbd>Ctrl+P</kbd> — предыдущую. Клавиши со стрелками тоже работают. <kbd>Esc</kbd> закрывает список и возвращает в обычный режим (Normal). Пользовательские привязки клавиш для режима вставки в разделе <strong>Конфигурация Vim</strong> имеют приоритет над стандартными клавишами автозавершения.</p>
+<p>Если языковой сервер добавляет к подсказке импорт или другие правки, CP Editor применяет их вместе с ней. Все изменения автозавершения можно отменить одним действием.</p>
+<h3 id="задержка-автозавершения-мс">Задержка автозавершения (мс)</h3>
+<p>Время между окончанием ввода и отправкой запроса на автозавершение. Задержка настраивается отдельно для каждого языка и по умолчанию составляет 140 мс. Установите 0, если хотите отправлять запрос сразу.</p>
+<h3 id="выбрать-следующий-вариант-автозавершения-режим-вставки-vim">Выбрать следующий вариант автозавершения (режим вставки Vim)</h3>
+<p>Клавиша для выбора следующей подсказки, пока открыт список автозавершения в режиме вставки Vim. По умолчанию — <kbd>Ctrl+N</kbd>. Клавиша <kbd>Вниз</kbd> работает всегда, независимо от этого параметра.</p>
+<h3 id="выбрать-предыдущий-вариант-автозавершения-режим-вставки-vim">Выбрать предыдущий вариант автозавершения (режим вставки Vim)</h3>
+<p>Клавиша для выбора предыдущей подсказки, пока открыт список автозавершения в режиме вставки Vim. По умолчанию — <kbd>Ctrl+P</kbd>. Клавиша <kbd>Вверх</kbd> работает всегда, независимо от этого параметра.</p>
 <h3 id="delay-in-linting">Delay in Linting</h3>
 <p>Update linting if you haven&rsquo;t been typing for <em>delay</em> milliseconds.</p>
 <h3 id="path-to-lsp-executable">Path to LSP executable</h3>
@@ -1252,7 +1268,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
     
 </div>
 
-	<div class="text-muted mt-5 pt-3 border-top">Изменено September 19, 2021: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/b63c72f7f71290c4573b6619d72cf7a81c6ab9c3">feat: add wakatime extension (#204) (b63c72f7)</a>
+	<div class="text-muted mt-5 pt-3 border-top">Изменено December 20, 2026: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/99f7963a24634ecfda1d78133861196e7f505185">docs: document LSP autocomplete (#418) (99f7963a)</a>
 </div>
 </div>
 

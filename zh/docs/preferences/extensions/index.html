@@ -45,8 +45,8 @@ YAPF YAPF 是格式化 Python 代码的工具。你可以点击 动作-&gt;格�
 参见 安装 YAPF 。
 程序 YAPF 的程序，它可以是如下两项之一：
 yapf：需要能在命令行下执行 yapf 命令。参数可以为空。 Python 解释器的程序名，如 python，python2 等。参数应该为 -m yapf。 注意，你需要 使用 Python 2 来格式化 Python 2 代码，使用 Python 3 来格式化 Python 3 代码 。因此你需要选择正确的 Python 解释器程序。">
-  <meta itemprop="dateModified" content="2021-09-19T12:29:14+08:00">
-  <meta itemprop="wordCount" content="273">
+  <meta itemprop="dateModified" content="2026-12-20T21:46:28+08:00">
+  <meta itemprop="wordCount" content="343">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="扩展">
   <meta name="twitter:description" content="代码格式化 Clang Format Clang Format 是格式化 C/C&#43;&#43; 和 Java 代码的工具。你可以点击 动作-&gt;格式化代码 或按快捷键 Ctrl&#43;Shift&#43;I 来格式化代码。如果你选择了代码的一部分，只有被选择的部分（以及必要的相邻部分）会被格式化。
@@ -191,7 +191,7 @@ yapf：需要能在命令行下执行 yapf 命令。参数可以为空。 Python
   aria-label="站内搜索…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../../"
   data-offline-search-max-results="10"
 >
@@ -223,7 +223,7 @@ yapf：需要能在命令行下执行 yapf 命令。参数可以为空。 Python
   aria-label="站内搜索…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../../"
   data-offline-search-max-results="10"
 >
@@ -772,6 +772,10 @@ yapf：需要能在命令行下执行 yapf 命令。参数可以为空。 Python
     <li><a href="#language-server">Language Server</a>
       <ul>
         <li><a href="#利用-language-server-获取提示信息">利用 Language Server 获取提示信息</a></li>
+        <li><a href="#使用-language-server-的自动补全">使用 Language Server 的自动补全</a></li>
+        <li><a href="#自动补全延迟毫秒">自动补全延迟（毫秒）</a></li>
+        <li><a href="#选择下一个补全项vim-插入模式">选择下一个补全项（Vim 插入模式）</a></li>
+        <li><a href="#选择上一个补全项vim-插入模式">选择上一个补全项（Vim 插入模式）</a></li>
         <li><a href="#提示延迟">提示延迟</a></li>
         <li><a href="#language-server-可执行文件路径">Language Server 可执行文件路径</a></li>
         <li><a href="#language-server-参数">Language Server 参数</a></li>
@@ -983,6 +987,18 @@ yapf：需要能在命令行下执行 yapf 命令。参数可以为空。 Python
 <h3 id="利用-language-server-获取提示信息">利用 Language Server 获取提示信息</h3>
 <p>使用 Language Server 以获取错误，警告，提示等信息。</p>
 <p>你可以将鼠标移动到提示错误的下划线上以获取错误或警告的相关信息。</p>
+<h3 id="使用-language-server-的自动补全">使用 Language Server 的自动补全</h3>
+<p>打开 <strong>设置 → 扩展 → Language Server</strong>，选择 <strong>C++ Server</strong>、<strong>Java Server</strong> 或 <strong>Python Server</strong>，勾选此选项。各语言的自动补全默认关闭。所配置的服务器支持补全时，编辑器会在输入过程中显示候选。</p>
+<p>自动补全和诊断可以分别开启。任一项开启后，即可填写 <strong>Language Server 可执行文件路径</strong> 和 <strong>Language Server 参数</strong>。<strong>提示延迟</strong> 只控制诊断的更新。</p>
+<p>用方向键选择候选，按 <kbd>Enter</kbd> 或 <kbd>Tab</kbd> 插入，按 <kbd>Esc</kbd> 关闭列表。选中函数或方法后，输入 <code>(</code> 会插入或复用括号，并将光标放到括号内。</p>
+<p>开启 Vim 模式后，在插入模式（Insert）下输入时会显示候选。列表打开时，按 <kbd>Ctrl+N</kbd> 选中下一项，按 <kbd>Ctrl+P</kbd> 选中上一项，方向键也可以使用。按 <kbd>Esc</kbd> 会关闭列表并返回普通模式（Normal）。在 <strong>Vim 配置</strong> 中自定义的插入模式按键映射优先于默认补全快捷键。</p>
+<p>如果语言服务器还提供导入语句等附加修改，CP Editor 会把它们和补全文本一起应用。撤销一次即可撤回整次补全。</p>
+<h3 id="自动补全延迟毫秒">自动补全延迟（毫秒）</h3>
+<p>停止打字后，CP Editor 等待多久再向语言服务器请求补全。每种语言可以单独设置，默认是 140 毫秒。设为 0 时，输入后立即发出请求。</p>
+<h3 id="选择下一个补全项vim-插入模式">选择下一个补全项（Vim 插入模式）</h3>
+<p>在 Vim 插入模式下补全列表打开时，用于选中下一项候选的按键，默认是 <kbd>Ctrl+N</kbd>。无论该设置为何，<kbd>向下</kbd>方向键始终可用。</p>
+<h3 id="选择上一个补全项vim-插入模式">选择上一个补全项（Vim 插入模式）</h3>
+<p>在 Vim 插入模式下补全列表打开时，用于选中上一项候选的按键，默认是 <kbd>Ctrl+P</kbd>。无论该设置为何，<kbd>向上</kbd>方向键始终可用。</p>
 <h3 id="提示延迟">提示延迟</h3>
 <p>若距离最近一次修改的时间达到了 <em>延迟</em> 毫秒，更新提示信息。</p>
 <h3 id="language-server-可执行文件路径">Language Server 可执行文件路径</h3>
@@ -1268,7 +1284,7 @@ yapf：需要能在命令行下执行 yapf 命令。参数可以为空。 Python
     
 </div>
 
-	<div class="text-muted mt-5 pt-3 border-top">最后修改 September 19, 2021: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/b63c72f7f71290c4573b6619d72cf7a81c6ab9c3">feat: add wakatime extension (#204) (b63c72f7)</a>
+	<div class="text-muted mt-5 pt-3 border-top">最后修改 December 20, 2026: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/99f7963a24634ecfda1d78133861196e7f505185">docs: document LSP autocomplete (#418) (99f7963a)</a>
 </div>
 </div>
 

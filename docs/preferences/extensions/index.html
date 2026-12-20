@@ -31,8 +31,8 @@ Program The path to the clang-format executable, or simply clang-format if it’
   <meta itemprop="description" content="Code Formatting Clang Format Clang Format is used to format the C/C&#43;&#43; and Java codes. You can click Actions-&gt;Format Code or press the shortcut Ctrl&#43;Shift&#43;I to format the codes. If you have selected a part of the code, only the selection (and its necessary adjacent codes) will be formatted.
 See also Setup Clang Format .
 Program The path to the clang-format executable, or simply clang-format if it’s in the PATH environment variable.">
-  <meta itemprop="dateModified" content="2021-09-19T12:29:14+08:00">
-  <meta itemprop="wordCount" content="875">
+  <meta itemprop="dateModified" content="2026-12-20T21:46:28+08:00">
+  <meta itemprop="wordCount" content="1175">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Extensions">
   <meta name="twitter:description" content="Code Formatting Clang Format Clang Format is used to format the C/C&#43;&#43; and Java codes. You can click Actions-&gt;Format Code or press the shortcut Ctrl&#43;Shift&#43;I to format the codes. If you have selected a part of the code, only the selection (and its necessary adjacent codes) will be formatted.
@@ -170,7 +170,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../"
   data-offline-search-max-results="10"
 >
@@ -202,7 +202,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../"
   data-offline-search-max-results="10"
 >
@@ -751,6 +751,10 @@ Program The path to the clang-format executable, or simply clang-format if it’
     <li><a href="#language-server">Language Server</a>
       <ul>
         <li><a href="#use-linting-with-language-server">Use Linting with Language Server</a></li>
+        <li><a href="#use-auto-complete-with-language-server">Use auto-complete with Language Server</a></li>
+        <li><a href="#delay-in-autocomplete-ms">Delay in Autocomplete (ms)</a></li>
+        <li><a href="#select-next-completion-vim-insert-mode">Select next completion (Vim insert mode)</a></li>
+        <li><a href="#select-previous-completion-vim-insert-mode">Select previous completion (Vim insert mode)</a></li>
         <li><a href="#delay-in-linting">Delay in Linting</a></li>
         <li><a href="#path-to-lsp-executable">Path to LSP executable</a></li>
         <li><a href="#arguments-for-language-server">Arguments for Language Server</a></li>
@@ -948,6 +952,18 @@ Program The path to the clang-format executable, or simply clang-format if it’
 <h3 id="use-linting-with-language-server">Use Linting with Language Server</h3>
 <p>Use language server to lint errors, warnings, hints, etc.</p>
 <p>You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.</p>
+<h3 id="use-auto-complete-with-language-server">Use auto-complete with Language Server</h3>
+<p>In <strong>Preferences → Extensions → Language Server</strong>, open <strong>C++ Server</strong>, <strong>Java Server</strong>, or <strong>Python Server</strong> and enable this option. It is off by default for each language. When the configured server supports completion, suggestions appear as you type.</p>
+<p>Autocomplete and linting can be enabled independently. Turning on either option makes <strong>Path to LSP executable</strong> and <strong>Arguments for Language Server</strong> available. <strong>Delay in Linting</strong> applies only to diagnostics.</p>
+<p>Use the arrow keys to select a suggestion. Press <kbd>Enter</kbd> or <kbd>Tab</kbd> to insert it, or <kbd>Esc</kbd> to close the list. When a function or method is selected, typing <code>(</code> inserts or reuses the parentheses and places the cursor inside.</p>
+<p>In Vim mode, suggestions appear in Insert mode. While the list is open, <kbd>Ctrl+N</kbd> selects the next suggestion and <kbd>Ctrl+P</kbd> selects the previous one. The arrow keys work as well. <kbd>Esc</kbd> closes the list and returns to Normal mode. Insert mode mappings in <strong>Vim Configuration</strong> take priority over the default completion keys.</p>
+<p>If the language server includes an import or other edits in a suggestion, CP Editor applies them together. One undo reverts the whole completion.</p>
+<h3 id="delay-in-autocomplete-ms">Delay in Autocomplete (ms)</h3>
+<p>How long CP Editor waits after you stop typing before requesting suggestions. Each language has its own value, which defaults to 140 ms. Set it to 0 to request suggestions without a typing delay.</p>
+<h3 id="select-next-completion-vim-insert-mode">Select next completion (Vim insert mode)</h3>
+<p>The key that selects the next suggestion while the completion list is open in Vim insert mode. It defaults to <kbd>Ctrl+N</kbd>. The <kbd>Down</kbd> arrow always works too, regardless of this setting.</p>
+<h3 id="select-previous-completion-vim-insert-mode">Select previous completion (Vim insert mode)</h3>
+<p>The key that selects the previous suggestion while the completion list is open in Vim insert mode. It defaults to <kbd>Ctrl+P</kbd>. The <kbd>Up</kbd> arrow always works too, regardless of this setting.</p>
 <h3 id="delay-in-linting">Delay in Linting</h3>
 <p>Update linting if you haven&rsquo;t been typing for <em>delay</em> milliseconds.</p>
 <h3 id="path-to-lsp-executable">Path to LSP executable</h3>
@@ -1233,7 +1249,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
     
 </div>
 
-	<div class="text-muted mt-5 pt-3 border-top">Last modified September 19, 2021: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/b63c72f7f71290c4573b6619d72cf7a81c6ab9c3">feat: add wakatime extension (#204) (b63c72f7)</a>
+	<div class="text-muted mt-5 pt-3 border-top">Last modified December 20, 2026: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/99f7963a24634ecfda1d78133861196e7f505185">docs: document LSP autocomplete (#418) (99f7963a)</a>
 </div>
 </div>
 

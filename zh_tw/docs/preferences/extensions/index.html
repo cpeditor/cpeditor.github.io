@@ -31,8 +31,8 @@ Program The path to the clang-format executable, or simply clang-format if it’
   <meta itemprop="description" content="程式碼排版 Clang Format Clang Format is used to format the C/C&#43;&#43; and Java codes. You can click Actions-&gt;Format Code or press the shortcut Ctrl&#43;Shift&#43;I to format the codes. If you have selected a part of the code, only the selection (and its necessary adjacent codes) will be formatted.
 See also 設定 Clang Format .
 Program The path to the clang-format executable, or simply clang-format if it’s in the PATH environment variable.">
-  <meta itemprop="dateModified" content="2021-09-19T12:29:14+08:00">
-  <meta itemprop="wordCount" content="874">
+  <meta itemprop="dateModified" content="2026-12-20T21:46:28+08:00">
+  <meta itemprop="wordCount" content="948">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Extensions">
   <meta name="twitter:description" content="程式碼排版 Clang Format Clang Format is used to format the C/C&#43;&#43; and Java codes. You can click Actions-&gt;Format Code or press the shortcut Ctrl&#43;Shift&#43;I to format the codes. If you have selected a part of the code, only the selection (and its necessary adjacent codes) will be formatted.
@@ -170,7 +170,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../../"
   data-offline-search-max-results="10"
 >
@@ -202,7 +202,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="../../../../offline-search-index.4979a89621fb00dddc61d018f8efde19.json"
+  data-offline-search-index-json-src="../../../../offline-search-index.847b8f31ebafc449bd3af394d591f5b7.json"
   data-offline-search-base-href="../../../../"
   data-offline-search-max-results="10"
 >
@@ -751,6 +751,10 @@ Program The path to the clang-format executable, or simply clang-format if it’
     <li><a href="#language-server">Language Server</a>
       <ul>
         <li><a href="#use-linting-with-language-server">Use Linting with Language Server</a></li>
+        <li><a href="#使用-language-server-提供的自動完成">使用 Language Server 提供的自動完成</a></li>
+        <li><a href="#自動完成延遲毫秒">自動完成延遲（毫秒）</a></li>
+        <li><a href="#選擇下一個補全項vim-插入模式">選擇下一個補全項（Vim 插入模式）</a></li>
+        <li><a href="#選擇上一個補全項vim-插入模式">選擇上一個補全項（Vim 插入模式）</a></li>
         <li><a href="#delay-in-linting">Delay in Linting</a></li>
         <li><a href="#path-to-lsp-executable">Path to LSP executable</a></li>
         <li><a href="#arguments-for-language-server">Arguments for Language Server</a></li>
@@ -967,6 +971,18 @@ Program The path to the clang-format executable, or simply clang-format if it’
 <h3 id="use-linting-with-language-server">Use Linting with Language Server</h3>
 <p>Use language server to lint errors, warnings, hints, etc.</p>
 <p>You can hover over the squiggles to see the tooltips for the explanation of the errors/warnings.</p>
+<h3 id="使用-language-server-提供的自動完成">使用 Language Server 提供的自動完成</h3>
+<p>開啟 <strong>偏好設定 → 擴充功能 → Language Server</strong>，選擇 <strong>C++ Server</strong>、<strong>Java Server</strong> 或 <strong>Python Server</strong>，勾選此選項。各語言的自動完成預設關閉。所設定的伺服器支援自動完成時，編輯器會在輸入過程中顯示建議。</p>
+<p>自動完成和診斷可以分別啟用。開啟任一選項後，即可設定 <strong>Path to LSP executable</strong> 和 <strong>Arguments for Language Server</strong>。<strong>Delay in Linting</strong> 只控制診斷的更新。</p>
+<p>用方向鍵選擇建議，按 <kbd>Enter</kbd> 或 <kbd>Tab</kbd> 插入，按 <kbd>Esc</kbd> 關閉清單。選取函式或方法後，輸入 <code>(</code> 會插入或沿用括號，並將游標放在括號內。</p>
+<p>開啟 Vim 模式後，在插入模式（Insert）下輸入時會顯示建議。清單開啟時，按 <kbd>Ctrl+N</kbd> 選取下一項，按 <kbd>Ctrl+P</kbd> 選取上一項，方向鍵也可以使用。按 <kbd>Esc</kbd> 會關閉清單並返回一般模式（Normal）。在 <strong>Vim 設定</strong> 中自訂的插入模式按鍵對應優先於預設的自動完成快速鍵。</p>
+<p>如果語言伺服器也提供匯入陳述式等額外修改，CP Editor 會連同自動完成的文字一起套用。只要復原一次，就能撤回整次自動完成。</p>
+<h3 id="自動完成延遲毫秒">自動完成延遲（毫秒）</h3>
+<p>停止輸入後，CP Editor 會等待指定的時間，再向語言伺服器請求自動完成。每種語言可以分開設定，預設為 140 毫秒。設為 0 時，輸入後會立即發出請求。</p>
+<h3 id="選擇下一個補全項vim-插入模式">選擇下一個補全項（Vim 插入模式）</h3>
+<p>在 Vim 插入模式下自動完成清單開啟時，用於選取下一項建議的按鍵，預設為 <kbd>Ctrl+N</kbd>。無論此設定為何，<kbd>向下</kbd>方向鍵始終可用。</p>
+<h3 id="選擇上一個補全項vim-插入模式">選擇上一個補全項（Vim 插入模式）</h3>
+<p>在 Vim 插入模式下自動完成清單開啟時，用於選取上一項建議的按鍵，預設為 <kbd>Ctrl+P</kbd>。無論此設定為何，<kbd>向上</kbd>方向鍵始終可用。</p>
 <h3 id="delay-in-linting">Delay in Linting</h3>
 <p>Update linting if you haven&rsquo;t been typing for <em>delay</em> milliseconds.</p>
 <h3 id="path-to-lsp-executable">Path to LSP executable</h3>
@@ -1252,7 +1268,7 @@ Program The path to the clang-format executable, or simply clang-format if it’
     
 </div>
 
-	<div class="text-muted mt-5 pt-3 border-top">Last modified September 19, 2021: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/b63c72f7f71290c4573b6619d72cf7a81c6ab9c3">feat: add wakatime extension (#204) (b63c72f7)</a>
+	<div class="text-muted mt-5 pt-3 border-top">Last modified December 20, 2026: <a  href="https://github.com/cpeditor/cpeditor.github.io/commit/99f7963a24634ecfda1d78133861196e7f505185">docs: document LSP autocomplete (#418) (99f7963a)</a>
 </div>
 </div>
 
